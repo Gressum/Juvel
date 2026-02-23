@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Om oss – JUVEL A/S Gullsmedforretning Fredrikstad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #F5F0E8;
+      --sand: #E8DFD0;
+      --taupe: #B8A999;
+      --warm-gray: #8A7E74;
+      --charcoal: #3A3632;
+      --deep: #1E1B18;
+      --gold: #C4A265;
+      --gold-light: #D4B678;
+      --gold-dark: #A88B50;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', 'Helvetica Neue', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--sans); font-weight: 300;
+      color: var(--charcoal); background: var(--cream);
+      line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--taupe); border-radius: 3px; }
+
+    /* ══════════════════════ NAV ══════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.25rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .4s, padding .4s, box-shadow .4s;
+      background: rgba(30,27,24,.85); backdrop-filter: blur(14px);
+    }
+    .nav.scrolled {
+      background: rgba(30,27,24,.96); padding: .75rem 2.5rem;
+      box-shadow: 0 1px 24px rgba(0,0,0,.18);
+    }
+    .nav-logo img { height: 44px; transition: height .4s; }
+    .nav.scrolled .nav-logo img { height: 34px; }
+    .nav-links { display: flex; gap: 2.25rem; list-style: none; }
+    .nav-links a {
+      color: #fff; text-decoration: none; font-size: .8rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      font-weight: 400; position: relative; transition: color .3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--gold); transition: width .3s;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--gold-light); }
+    .mobile-toggle { display: none; color: #fff; font-size: 1.5rem; cursor: pointer; background: none; border: none; }
+
+    /* ══════════════════════ PAGE HERO ══════════════════════ */
+    .page-hero {
+      height: 45vh; min-height: 360px;
+      background: linear-gradient(160deg, rgba(30,27,24,.72) 0%, rgba(30,27,24,.38) 55%, rgba(30,27,24,.68) 100%),
+                  url('Images/geir%20butikk.jpg') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: #fff; position: relative;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 110px; background: linear-gradient(to top, var(--cream), transparent);
+    }
+    .page-hero-content {
+      position: relative; z-index: 2; max-width: 680px; padding: 5rem 2rem 0;
+    }
+    .page-hero-content .label {
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold-light); font-weight: 500; margin-bottom: 1rem; display: block;
+    }
+    .page-hero-content h1 {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.2; letter-spacing: .02em;
+    }
+    .page-hero-content h1 em {
+      display: block; font-style: italic; font-size: .52em;
+      color: var(--gold-light); margin-top: .35rem;
+    }
+
+    /* ══════════════════════ SHARED ══════════════════════ */
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 400; line-height: 1.2; color: var(--deep); margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-block; padding: .8rem 2.2rem;
+      font-family: var(--sans); font-size: .76rem; font-weight: 500;
+      letter-spacing: .13em; text-transform: uppercase;
+      text-decoration: none; border: 1.5px solid var(--gold);
+      color: var(--deep); background: transparent;
+      transition: all .3s; cursor: pointer;
+    }
+    .btn:hover { background: var(--gold); color: var(--deep); }
+    .btn-dark { border-color: var(--charcoal); color: var(--charcoal); }
+    .btn-dark:hover { background: var(--charcoal); color: #fff; }
+
+    /* ══════════════════════ OM JUVEL SECTION ══════════════════════ */
+    .about-section { padding: 4.5rem 2rem 0; }
+
+    .about-card {
+      max-width: 860px; margin: 0 auto;
+      background: #fff; border: 1px solid var(--sand); border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .about-card-header { padding: 2.5rem 2.75rem 2rem; }
+    .about-teaser {
+      font-size: 1.05rem; color: var(--charcoal); line-height: 1.85;
+      font-family: var(--serif); font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+    .about-teaser em { color: var(--gold-dark); font-style: italic; }
+
+    .about-toggle {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: var(--sans); font-size: .73rem; font-weight: 500;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold-dark); background: none; border: none;
+      cursor: pointer; padding: 0; transition: color .3s;
+    }
+    .about-toggle:hover { color: var(--gold); }
+    .about-toggle .arrow { display: inline-block; transition: transform .35s; font-size: 1rem; }
+    .about-card.open .about-toggle .arrow { transform: rotate(180deg); }
+
+    .about-divider { height: 1px; background: var(--sand); margin: 0 2.75rem; opacity: 0; transition: opacity .2s; }
+    .about-card.open .about-divider { opacity: 1; }
+
+    .about-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height .55s cubic-bezier(.4,0,.2,1);
+    }
+    .about-card.open .about-body { max-height: 1200px; }
+    .about-body-inner { padding: 2rem 2.75rem 2.5rem; }
+    .about-body-inner p {
+      font-size: .9rem; color: var(--warm-gray); line-height: 1.88;
+      margin-bottom: 1rem;
+    }
+    .about-body-inner p:last-child { margin-bottom: 0; }
+    .about-body-inner strong { color: var(--charcoal); font-weight: 500; }
+    .about-body-inner em { color: var(--gold-dark); font-style: italic; }
+
+    /* Founding quote */
+    .about-quote {
+      border-left: 3px solid var(--gold); padding: 1rem 1.5rem;
+      margin: 1.5rem 0; background: var(--warm-white);
+      font-family: var(--serif); font-style: italic;
+      font-size: 1.05rem; color: var(--charcoal); line-height: 1.7;
+    }
+
+    /* Stats strip */
+    .about-stats {
+      display: flex; gap: 0; margin-top: 2rem;
+      border-top: 1px solid var(--sand); border-bottom: 1px solid var(--sand);
+    }
+    .about-stat {
+      flex: 1; text-align: center; padding: 1.5rem 1rem;
+      border-right: 1px solid var(--sand);
+    }
+    .about-stat:last-child { border-right: none; }
+    .about-stat h4 {
+      font-family: var(--serif); font-size: 2.2rem; font-weight: 300;
+      color: var(--gold); line-height: 1; margin-bottom: .3rem;
+    }
+    .about-stat span { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--warm-gray); }
+
+    /* ══════════════════════ TEAM SECTION ══════════════════════ */
+    .team-section { padding: 5rem 2rem 6rem; }
+
+    /* Geir – featured full-width card */
+    .team-featured {
+      display: grid; grid-template-columns: 380px 1fr;
+      gap: 0; background: var(--deep); color: #fff;
+      border-radius: 3px; overflow: hidden; margin-bottom: 2rem;
+    }
+    .team-featured-img { overflow: hidden; }
+    .team-featured-img img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      display: block; min-height: 420px;
+      filter: grayscale(20%); transition: filter .5s;
+    }
+    .team-featured:hover .team-featured-img img { filter: grayscale(0%); }
+
+    .team-featured-body {
+      padding: 3rem 3.5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .team-featured-label {
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: .75rem;
+    }
+    .team-featured-name {
+      font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 400; color: #fff; line-height: 1.15; margin-bottom: .35rem;
+    }
+    .team-featured-title {
+      font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold-light); font-weight: 500; margin-bottom: 1.5rem;
+    }
+    .team-featured-desc {
+      font-size: .9rem; color: rgba(255,255,255,.72); line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Featured accordion toggle */
+    .team-toggle {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: var(--sans); font-size: .72rem; font-weight: 500;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold-light); background: none; border: none;
+      cursor: pointer; padding: 0; transition: color .3s;
+    }
+    .team-toggle:hover { color: var(--gold); }
+    .team-toggle .arrow { display: inline-block; transition: transform .35s; font-size: 1rem; }
+    .team-card.open .team-toggle .arrow,
+    .team-featured.open .team-toggle .arrow { transform: rotate(180deg); }
+
+    /* Featured body */
+    .team-featured-more {
+      max-height: 0; overflow: hidden;
+      transition: max-height .5s cubic-bezier(.4,0,.2,1);
+    }
+    .team-featured.open .team-featured-more { max-height: 600px; }
+    .team-featured-more-inner {
+      border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.5rem; margin-top: 1.5rem;
+    }
+    .team-featured-more-inner p {
+      font-size: .86rem; color: rgba(255,255,255,.65); line-height: 1.8; margin-bottom: .75rem;
+    }
+    .team-featured-more-inner ul { list-style: none; }
+    .team-featured-more-inner li {
+      font-size: .85rem; color: rgba(255,255,255,.65); line-height: 1.65;
+      padding: .25rem 0 .25rem 1.2rem; position: relative;
+    }
+    .team-featured-more-inner li::before {
+      content: ''; position: absolute; left: 0; top: .65rem;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--gold);
+    }
+
+    /* Grid for the 4 other staff */
+    .team-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+    }
+
+    /* Staff card */
+    .team-card {
+      background: #fff; border: 1px solid var(--sand); border-radius: 3px;
+      overflow: hidden; transition: box-shadow .35s, transform .35s;
+    }
+    .team-card:hover { box-shadow: 0 8px 36px rgba(30,27,24,.1); transform: translateY(-2px); }
+
+    .team-card-img { overflow: hidden; aspect-ratio: 3/4; }
+    .team-card-img img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      filter: grayscale(20%);
+      transition: filter .5s, transform .6s;
+    }
+    .team-card:hover .team-card-img img { filter: grayscale(0%); transform: scale(1.04); }
+
+    .team-card-header {
+      padding: 1.4rem 1.6rem 1.2rem;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+    }
+    .team-card-header-left { flex: 1; }
+    .team-card-name {
+      font-family: var(--serif); font-size: 1.35rem; font-weight: 500;
+      color: var(--deep); margin-bottom: .2rem; line-height: 1.2;
+    }
+    .team-card-title {
+      font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+    }
+
+    /* Card divider + body */
+    .card-divider { height: 1px; background: var(--sand); margin: 0 1.6rem; opacity: 0; transition: opacity .2s; }
+    .team-card.open .card-divider { opacity: 1; }
+
+    .team-card-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height .5s cubic-bezier(.4,0,.2,1);
+    }
+    .team-card.open .team-card-body { max-height: 500px; }
+    .team-card-body-inner { padding: 1.25rem 1.6rem 1.6rem; }
+    .team-card-body-inner p {
+      font-size: .86rem; color: var(--warm-gray); line-height: 1.78; margin-bottom: .7rem;
+    }
+    .team-card-body-inner ul { list-style: none; margin-bottom: .75rem; }
+    .team-card-body-inner li {
+      font-size: .84rem; color: var(--warm-gray); line-height: 1.65;
+      padding: .25rem 0 .25rem 1.15rem; position: relative;
+    }
+    .team-card-body-inner li::before {
+      content: ''; position: absolute; left: 0; top: .65rem;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--gold);
+    }
+
+    /* ══════════════════════ CTA BAND / ÅPNINGSTIDER ══════════════════════ */
+    .cta-band { background: var(--gold); padding: 5rem 2rem; text-align: center; }
+    .cta-band h2 {
+      font-family: var(--serif); font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 400; color: var(--deep); margin-bottom: .5rem;
+    }
+    .cta-band .sub { font-size: .88rem; color: rgba(30,27,24,.65); margin-bottom: 3rem; }
+    .hours-grid {
+      display: flex; justify-content: center; gap: 0;
+      max-width: 640px; margin: 0 auto;
+      border: 1.5px solid rgba(30,27,24,.2); border-radius: 3px; overflow: hidden;
+    }
+    .hours-item { flex: 1; padding: 1.75rem 1.25rem; border-right: 1px solid rgba(30,27,24,.15); }
+    .hours-item:last-child { border-right: none; }
+    .hours-day {
+      display: block; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+      font-weight: 500; color: rgba(30,27,24,.6); margin-bottom: .5rem;
+    }
+    .hours-time {
+      display: block; font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400; color: var(--deep); line-height: 1.1;
+    }
+    .hours-closed { color: rgba(30,27,24,.35); }
+
+    /* ══════════════════════ FOOTER ══════════════════════ */
+    .footer { background: #151311; color: rgba(255,255,255,.5); padding: 4rem 2rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto 3rem; }
+    .footer-brand p { font-size: .83rem; line-height: 1.7; margin-top: 1rem; }
+    .footer-brand img { height: 36px; opacity: .8; }
+    .footer h5 { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1.25rem; }
+    .footer ul { list-style: none; }
+    .footer li { margin-bottom: .5rem; }
+    .footer a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .83rem; transition: color .3s; }
+    .footer a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+      display: flex; justify-content: space-between; font-size: .73rem; flex-wrap: wrap; gap: .5rem;
+    }
+
+    /* ══════════════════════ ANIMATIONS ══════════════════════ */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ══════════════════════ RESPONSIVE ══════════════════════ */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(30,27,24,.97); padding: 2rem; gap: 1.5rem;
+      }
+      .team-featured { grid-template-columns: 1fr; }
+      .team-featured-img img { min-height: 320px; max-height: 420px; }
+      .team-featured-body { padding: 2rem 2rem; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .about-card-header, .about-body-inner { padding-left: 2rem; padding-right: 2rem; }
+      .about-divider { margin-left: 2rem; margin-right: 2rem; }
+    }
+    @media (max-width: 640px) {
+      .team-grid { grid-template-columns: 1fr; }
+      .about-stats { flex-direction: column; }
+      .about-stat { border-right: none; border-bottom: 1px solid var(--sand); }
+      .about-stat:last-child { border-bottom: none; }
+      .hours-grid { flex-direction: column; }
+      .hours-item { border-right: none; border-bottom: 1px solid rgba(30,27,24,.15); padding: 1.25rem; }
+      .hours-item:last-child { border-bottom: none; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .nav { padding: 1rem 1.25rem; }
+      .nav.scrolled { padding: .6rem 1.25rem; }
+      .page-hero { height: 55vh; }
+      .about-card-header, .about-body-inner { padding: 1.5rem; }
+      .about-divider { margin: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo"><img src="Images/Logopng.png" alt="JUVEL A/S"></a>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Meny">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="tjenester.html">Tjenester</a></li>
+      <li><a href="handlaget.html">Håndlaget</a></li>
+      <li><a href="katalog.html">Katalog</a></li>
+      <li><a href="omoss.html" class="active">Om oss</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <span class="label">JUVEL A/S · Fredrikstad siden 1982</span>
+      <h1>
+        Om oss
+        <em>Et håndverk med tradisjon</em>
+      </h1>
+    </div>
+  </div>
+
+  <!-- OM JUVEL -->
+  <section class="about-section">
+    <div class="container">
+      <div class="section-label reveal" style="text-align:center; margin-bottom:1.5rem;">Om Juvel A/S</div>
+
+      <div class="about-card reveal" id="aboutCard">
+        <div class="about-card-header">
+          <p class="about-teaser">
+            Juvel A/S er en familieeid gullsmedforretning med verksted og butikk i gågaten i Fredrikstad. Bedriften ble etablert i <em>1982 av Egil Pettersen</em>, og drives i dag av sønnen Geir N. Pettersen – tredje generasjon gullsmed.
+          </p>
+          <button class="about-toggle" onclick="toggleAbout(this)" aria-expanded="false">
+            Les mer <span class="arrow">&#8964;</span>
+          </button>
+        </div>
+
+        <div class="about-divider"></div>
+
+        <div class="about-body">
+          <div class="about-body-inner">
+            <div class="about-quote">
+              «Skape og bevare smykker med varig verdi.»
+            </div>
+
+            <p>Hos oss møter du fagfolk med solid erfaring, ekte håndverk og lidenskap for detaljer. Vi tilbyr alt fra håndlagde smykker og spesialdesign til reparasjoner, gravering og taksering – alt utført i vårt eget verksted, synlig midt i butikken.</p>
+
+            <p>Denne nærheten mellom håndverket og kundene er hjertet i Juvel. Her kan du følge prosessen, stille spørsmål og samarbeide direkte med gullsmeden som lager eller reparerer smykket ditt.</p>
+
+            <p>Gjennom over fire tiår har Juvel bygd opp et navn som står for <strong>kvalitet, presisjon og tillit</strong> – verdier som har gjort oss til et naturlig valg for generasjoner av kunder i Fredrikstad og omegn.</p>
+
+            <p>Hos oss finner du smykker i gull, hvitt gull, sølv og diamanter, samt et nøye utvalgt sortiment av barneartikler, sparebøsser, forlovelsesringer og edelstener. Alt vi tilbyr, er håndplukket med fokus på kvalitet og varighet.</p>
+
+            <p><em>Velkommen til Juvel A/S – der tradisjon møter presisjon, og hvert smykke forteller sin egen historie.</em></p>
+
+            <div class="about-stats">
+              <div class="about-stat">
+                <h4>1982</h4>
+                <span>Etablert</span>
+              </div>
+              <div class="about-stat">
+                <h4>3.</h4>
+                <span>Generasjon</span>
+              </div>
+              <div class="about-stat">
+                <h4>40+</h4>
+                <span>Års erfaring</span>
+              </div>
+              <div class="about-stat">
+                <h4>5</h4>
+                <span>Ansatte</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM SECTION -->
+  <section class="team-section">
+    <div class="container">
+      <div class="section-label reveal" style="text-align:center; margin-bottom:.5rem;">Teamet</div>
+      <h2 class="section-title reveal" style="text-align:center; margin-bottom:3rem;">Møt menneskene bak Juvel</h2>
+
+      <!-- GEIR – FEATURED -->
+      <div class="team-featured reveal" id="geirCard">
+        <div class="team-featured-img">
+          <img src="Images/ansatt1.jpg" alt="Geir N. Pettersen">
+        </div>
+        <div class="team-featured-body">
+          <div class="team-featured-label">Daglig leder &amp; Eier</div>
+          <h2 class="team-featured-name">Geir N. Pettersen</h2>
+          <div class="team-featured-title">Gullsmed · NGF-registrert taksør</div>
+          <p class="team-featured-desc">Tredje generasjon gullsmed og sønn av grunnlegger Egil Pettersen. Geir har ledet Juvel A/S siden han overtok bedriften, og bærer med seg tiår med håndverkskunnskap, lidenskap og et brennende engasjement for faget.</p>
+          <button class="team-toggle" onclick="toggleTeamFeatured(this)" aria-expanded="false">
+            Les mer <span class="arrow">&#8964;</span>
+          </button>
+          <div class="team-featured-more">
+            <div class="team-featured-more-inner">
+              <p>Geir er utdannet gullsmed og har gjennom et langt yrkesliv spesialisert seg på et bredt spekter av gullsmedarbeid – fra intrikate reparasjoner og steinsetting til spesialdesign av unike smykker.</p>
+              <p>Som NGF-registrert taksør tilbyr han profesjonell verdivurdering godkjent av Norges Gullsmedforbund – en tjeneste som er etterspurt av både privatpersoner og forsikringsselskaper.</p>
+              <p><strong>Faglige spesialområder:</strong></p>
+              <ul>
+                <li>Spesialdesign og skreddersydde smykker</li>
+                <li>Reparasjon og restaurering av eldre smykker</li>
+                <li>Steinsetting – diamanter og edelstener</li>
+                <li>NGF-godkjent taksering og verdivurdering</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 ANSATTE – GRID -->
+      <div class="team-grid">
+
+        <!-- Kristin -->
+        <div class="team-card reveal reveal-delay-1" id="card-kristin">
+          <div class="team-card-img">
+            <img src="Images/ansatt2.png" alt="Kristin Hollung" loading="lazy">
+          </div>
+          <div class="team-card-header">
+            <div class="team-card-header-left">
+              <div class="team-card-name">Kristin Hollung</div>
+              <div class="team-card-title">Gullsmed / Butikkmedarbeider</div>
+            </div>
+            <button class="team-toggle" onclick="toggleTeamCard(this)" aria-expanded="false">
+              Les mer <span class="arrow">&#8964;</span>
+            </button>
+          </div>
+          <div class="card-divider"></div>
+          <div class="team-card-body">
+            <div class="team-card-body-inner">
+              <p>Kristin har bred erfaring fra gullsmedbransjen og er en sentral del av Juvel-teamet. Hun kombinerer solid faglig kunnskap med en varm og imøtekommende service.</p>
+              <ul>
+                <li>Smykkeveiledning og salg</li>
+                <li>Reparasjoner og tilpasning</li>
+                <li>Kjenner hele sortimentet inngående</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aurora -->
+        <div class="team-card reveal reveal-delay-2" id="card-aurora">
+          <div class="team-card-img">
+            <img src="Images/ansatt3.jpg" alt="Aurora" loading="lazy">
+          </div>
+          <div class="team-card-header">
+            <div class="team-card-header-left">
+              <div class="team-card-name">Aurora</div>
+              <div class="team-card-title">Gullsmed</div>
+            </div>
+            <button class="team-toggle" onclick="toggleTeamCard(this)" aria-expanded="false">
+              Les mer <span class="arrow">&#8964;</span>
+            </button>
+          </div>
+          <div class="card-divider"></div>
+          <div class="team-card-body">
+            <div class="team-card-body-inner">
+              <p>Aurora er utdannet gullsmed med et særlig øye for moderne design og presist håndverk. Hun bidrar med kreativitet og faglig tyngde i verkstedet.</p>
+              <ul>
+                <li>Moderne smykkedesign</li>
+                <li>Steinsetting og fatningsarbeid</li>
+                <li>Reparasjoner og spesialtilpasning</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Torunn -->
+        <div class="team-card reveal reveal-delay-1" id="card-torunn">
+          <div class="team-card-img">
+            <img src="Images/ansatt4.jpg" alt="Torunn" loading="lazy">
+          </div>
+          <div class="team-card-header">
+            <div class="team-card-header-left">
+              <div class="team-card-name">Torunn</div>
+              <div class="team-card-title">Gullsmed / Butikkmedarbeider</div>
+            </div>
+            <button class="team-toggle" onclick="toggleTeamCard(this)" aria-expanded="false">
+              Les mer <span class="arrow">&#8964;</span>
+            </button>
+          </div>
+          <div class="card-divider"></div>
+          <div class="team-card-body">
+            <div class="team-card-body-inner">
+              <p>Torunn er en erfaren gullsmed med lidenskap for håndverk og et godt øye for detaljer. Hun er spesielt dyktig på reparasjoner og vet å gi gammelt nytt liv.</p>
+              <ul>
+                <li>Reparasjon og restaurering</li>
+                <li>Tilpasning av ringstørrelser</li>
+                <li>Lodding, polering og overflatebehandling</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ansatt (navn ikke oppgitt) -->
+        <div class="team-card reveal reveal-delay-2" id="card-ansatt">
+          <div class="team-card-img">
+            <img src="Images/Ring3.jpg" alt="Medarbeider" loading="lazy">
+          </div>
+          <div class="team-card-header">
+            <div class="team-card-header-left">
+              <div class="team-card-name">Medarbeider</div>
+              <div class="team-card-title">Butikkmedarbeider</div>
+            </div>
+            <button class="team-toggle" onclick="toggleTeamCard(this)" aria-expanded="false">
+              Les mer <span class="arrow">&#8964;</span>
+            </button>
+          </div>
+          <div class="card-divider"></div>
+          <div class="team-card-body">
+            <div class="team-card-body-inner">
+              <p>Et engasjert og serviceminded tilskudd til Juvel-teamet. Bidrar med god kundeservice og hjelper gjerne med å finne riktig smykke for enhver anledning.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND / ÅPNINGSTIDER -->
+  <div class="cta-band">
+    <h2>Kom innom butikken</h2>
+    <p class="sub">Nygaardsgata 49/51 · Gågaten, Fredrikstad sentrum</p>
+    <div class="hours-grid">
+      <div class="hours-item">
+        <span class="hours-day">Mandag – Fredag</span>
+        <span class="hours-time">10 – 17</span>
+      </div>
+      <div class="hours-item">
+        <span class="hours-day">Lørdag</span>
+        <span class="hours-time">10 – 15</span>
+      </div>
+      <div class="hours-item">
+        <span class="hours-day">Søndag</span>
+        <span class="hours-time hours-closed">Stengt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="Images/Logopng.png" alt="JUVEL A/S">
+        <p>Gullsmedforretning i Fredrikstad siden 1982. Presisjon, kvalitet og personlig service – kom innom butikken.</p>
+      </div>
+      <div>
+        <h5>Sider</h5>
+        <ul>
+          <li><a href="index.html">Hjem</a></li>
+          <li><a href="tjenester.html">Tjenester</a></li>
+          <li><a href="handlaget.html">Håndlaget</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="omoss.html">Om oss</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Tjenester</h5>
+        <ul>
+          <li><a href="tjenester.html#repair">Reparasjon</a></li>
+          <li><a href="tjenester.html#steinsetting">Steinsetting</a></li>
+          <li><a href="tjenester.html#gravering">Gravering</a></li>
+          <li><a href="tjenester.html#taksering">Taksering</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Informasjon</h5>
+        <ul>
+          <li><a href="index.html#kontakt">Kontakt &amp; åpningstider</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="https://gullsmed.no/taksering/" target="_blank" rel="noopener">NGF Taksering</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Juvel A/S. Alle rettigheter reservert.</span>
+      <span>Org.nr: XXX XXX XXX</span>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open'));
+    });
+
+    // About accordion
+    function toggleAbout(btn) {
+      const card = document.getElementById('aboutCard');
+      const open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    // Geir featured accordion
+    function toggleTeamFeatured(btn) {
+      const card = document.getElementById('geirCard');
+      const open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    // Staff card accordions
+    function toggleTeamCard(btn) {
+      const card = btn.closest('.team-card');
+      const open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    // Scroll reveal
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

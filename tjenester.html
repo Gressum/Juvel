@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tjenester – JUVEL A/S Gullsmedforretning Fredrikstad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #F5F0E8;
+      --sand: #E8DFD0;
+      --taupe: #B8A999;
+      --warm-gray: #8A7E74;
+      --charcoal: #3A3632;
+      --deep: #1E1B18;
+      --gold: #C4A265;
+      --gold-light: #D4B678;
+      --gold-dark: #A88B50;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', 'Helvetica Neue', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--sans);
+      font-weight: 300;
+      color: var(--charcoal);
+      background: var(--cream);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--taupe); border-radius: 3px; }
+
+    /* ══════════════════════ NAV ══════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.25rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .4s, padding .4s, box-shadow .4s;
+      background: rgba(30,27,24,.85);
+      backdrop-filter: blur(14px);
+    }
+    .nav.scrolled {
+      background: rgba(30,27,24,.96);
+      padding: .75rem 2.5rem;
+      box-shadow: 0 1px 24px rgba(0,0,0,.18);
+    }
+    .nav-logo img { height: 44px; transition: height .4s; }
+    .nav.scrolled .nav-logo img { height: 34px; }
+    .nav-links { display: flex; gap: 2.25rem; list-style: none; }
+    .nav-links a {
+      color: #fff; text-decoration: none; font-size: .8rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      font-weight: 400; position: relative; transition: color .3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width .3s;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--gold-light); }
+    .mobile-toggle { display: none; color: #fff; font-size: 1.5rem; cursor: pointer; background: none; border: none; }
+
+    /* ══════════════════════ PAGE HERO ══════════════════════ */
+    .page-hero {
+      height: 52vh; min-height: 400px;
+      background: linear-gradient(160deg, rgba(30,27,24,.72) 0%, rgba(30,27,24,.38) 50%, rgba(30,27,24,.68) 100%),
+                  url('Images/arbeid1.jpg') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: #fff; position: relative;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--cream), transparent);
+    }
+    .page-hero-content {
+      position: relative; z-index: 2;
+      max-width: 700px; padding: 5rem 2rem 0;
+    }
+    .page-hero-content .label {
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold-light); font-weight: 500; margin-bottom: 1rem;
+      display: block;
+    }
+    .page-hero-content h1 {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.2; letter-spacing: .02em;
+      margin-bottom: .75rem;
+    }
+    .page-hero-content p {
+      font-size: .92rem; font-weight: 300; opacity: .82;
+      max-width: 480px; margin: 0 auto;
+      letter-spacing: .025em; line-height: 1.75;
+    }
+
+    /* ══════════════════════ SHARED ══════════════════════ */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .section-label {
+      font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 400; line-height: 1.2; color: var(--deep);
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      font-size: .92rem; color: var(--warm-gray); max-width: 580px;
+      line-height: 1.75; margin-bottom: 3rem;
+    }
+    .text-center { text-align: center; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    .btn {
+      display: inline-block; padding: .85rem 2.4rem;
+      font-family: var(--sans); font-size: .78rem; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase;
+      text-decoration: none; border: 1.5px solid var(--gold);
+      color: var(--deep); background: transparent;
+      transition: all .35s; cursor: pointer;
+    }
+    .btn:hover { background: var(--gold); color: var(--deep); }
+    .btn-outline-dark { border-color: var(--charcoal); color: var(--charcoal); }
+    .btn-outline-dark:hover { background: var(--charcoal); color: #fff; }
+    .btn-sm { padding: .6rem 1.6rem; font-size: .72rem; }
+
+    /* ══════════════════════ SERVICES SECTION ══════════════════════ */
+    .services-section { background: var(--cream); padding: 4rem 2rem 5rem; }
+    .services-intro { text-align: center; margin-bottom: 3.5rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    /* ── Service Card ── */
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--sand);
+      border-radius: 3px;
+      overflow: hidden;
+      transition: box-shadow .35s, transform .35s;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 40px rgba(30,27,24,.1);
+      transform: translateY(-2px);
+    }
+
+    .card-img {
+      overflow: hidden;
+      aspect-ratio: 16/9;
+    }
+    .card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(30%);
+      transition: filter .5s, transform .6s;
+    }
+    .service-card:hover .card-img img {
+      filter: grayscale(0%);
+      transform: scale(1.04);
+    }
+
+    /* Card header (always visible) */
+    .card-header {
+      padding: 1.5rem 1.75rem 1.25rem;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 1rem;
+    }
+    .card-header-left { flex: 1; }
+    .card-icon {
+      width: 34px; height: 34px; color: var(--gold);
+      margin-bottom: .65rem;
+    }
+    .card-icon svg { width: 100%; height: 100%; }
+    .card-title {
+      font-family: var(--serif); font-size: 1.3rem; font-weight: 500;
+      color: var(--deep); margin-bottom: .35rem; line-height: 1.25;
+    }
+    .card-desc {
+      font-size: .84rem; color: var(--warm-gray); line-height: 1.65;
+    }
+
+    /* Toggle button */
+    .card-toggle {
+      flex-shrink: 0; margin-top: .2rem;
+      display: flex; align-items: center; gap: .35rem;
+      font-family: var(--sans); font-size: .72rem; font-weight: 500;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold-dark); background: none; border: none;
+      cursor: pointer; padding: 0; transition: color .3s;
+      white-space: nowrap;
+    }
+    .card-toggle:hover { color: var(--gold); }
+    .toggle-arrow {
+      display: inline-block;
+      transition: transform .35s;
+      font-size: 1rem; line-height: 1;
+    }
+    .service-card.open .toggle-arrow { transform: rotate(180deg); }
+
+    /* Divider */
+    .card-divider {
+      height: 1px; background: var(--sand); margin: 0 1.75rem;
+      opacity: 0; transition: opacity .25s;
+    }
+    .service-card.open .card-divider { opacity: 1; }
+
+    /* Accordion body */
+    .card-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .5s cubic-bezier(.4,0,.2,1);
+    }
+    .card-body-inner {
+      padding: 1.5rem 1.75rem 1.75rem;
+    }
+    .service-card.open .card-body { max-height: 700px; }
+
+    .card-body p {
+      font-size: .875rem; color: var(--warm-gray); line-height: 1.8;
+      margin-bottom: .85rem;
+    }
+    .card-body p:last-of-type { margin-bottom: 1.25rem; }
+    .card-body strong { color: var(--charcoal); font-weight: 500; }
+    .card-body a { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 3px; }
+    .card-body a:hover { color: var(--gold); }
+    .card-body ul { list-style: none; margin-bottom: 1.25rem; }
+    .card-body li {
+      font-size: .855rem; color: var(--warm-gray); line-height: 1.65;
+      padding: .3rem 0 .3rem 1.2rem; position: relative;
+    }
+    .card-body li::before {
+      content: ''; position: absolute; left: 0; top: .72rem;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--gold);
+    }
+
+    /* ══════════════════════ TAKSERING ══════════════════════ */
+    .taksering { background: var(--deep); color: #fff; padding: 6rem 2rem; }
+    .taksering .section-title { color: #fff; }
+    .takst-intro { max-width: 800px; margin-bottom: 3rem; }
+    .takst-intro p { color: rgba(255,255,255,.72); font-size: .9rem; line-height: 1.8; margin-bottom: 1rem; }
+    .takst-intro strong { color: var(--gold-light); font-weight: 500; }
+
+    .takst-why {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 2px; padding: 2.5rem; margin-bottom: 3rem;
+    }
+    .takst-why h4 {
+      font-family: var(--serif); font-size: 1.3rem; font-weight: 500;
+      color: #fff; margin-bottom: 1.25rem;
+    }
+    .takst-why ul { list-style: none; }
+    .takst-why li {
+      padding: .5rem 0 .5rem 1.5rem; position: relative;
+      font-size: .88rem; color: rgba(255,255,255,.7); line-height: 1.6;
+    }
+    .takst-why li::before {
+      content: ''; position: absolute; left: 0; top: .85rem;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+    }
+
+    .takst-process { margin-bottom: 3rem; }
+    .takst-process h4 {
+      font-family: var(--serif); font-size: 1.3rem; font-weight: 500;
+      color: #fff; margin-bottom: 2rem;
+    }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .process-step {
+      padding: 1.5rem;
+      background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); border-radius: 2px;
+    }
+    .step-number {
+      font-family: var(--serif); font-size: 2rem; font-weight: 300;
+      color: var(--gold); line-height: 1; margin-bottom: .75rem;
+    }
+    .process-step h5 { font-size: .82rem; font-weight: 500; letter-spacing: .06em; color: #fff; margin-bottom: .5rem; }
+    .process-step p { font-size: .8rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+
+    .takst-tip {
+      background: rgba(196,162,101,.1); border-left: 3px solid var(--gold);
+      padding: 1.25rem 1.5rem; margin: 0 0 3rem;
+      font-size: .85rem; color: rgba(255,255,255,.7); line-height: 1.7;
+    }
+    .takst-tip strong { color: var(--gold-light); }
+
+    .takst-types h4 {
+      font-family: var(--serif); font-size: 1.3rem; font-weight: 500;
+      color: #fff; margin-bottom: 2rem;
+    }
+    .takst-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 2.5rem; }
+    .takst-card {
+      padding: 1.75rem; background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06); border-radius: 2px;
+      transition: border-color .3s;
+    }
+    .takst-card:hover { border-color: rgba(196,162,101,.3); }
+    .takst-card h5 {
+      font-family: var(--serif); font-size: 1.05rem; font-weight: 500;
+      color: var(--gold-light); margin-bottom: .5rem;
+    }
+    .takst-card p { font-size: .84rem; color: rgba(255,255,255,.6); line-height: 1.65; }
+
+    .takst-extra { border-top: 1px solid rgba(255,255,255,.08); padding-top: 2.5rem; margin-top: 2rem; }
+    .takst-extra h4 {
+      font-family: var(--serif); font-size: 1.15rem; font-weight: 500;
+      color: #fff; margin-bottom: .75rem;
+    }
+    .takst-extra p { font-size: .85rem; color: rgba(255,255,255,.6); line-height: 1.7; margin-bottom: 1rem; }
+    .takst-extra a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
+    .takst-extra a:hover { color: var(--gold); }
+
+    .takst-note {
+      margin-top: 2.5rem; padding: 1rem 1.5rem;
+      background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.05);
+      font-size: .78rem; color: rgba(255,255,255,.4); font-style: italic;
+    }
+
+    /* ══════════════════════ CTA BAND / ÅPNINGSTIDER ══════════════════════ */
+    .cta-band { background: var(--gold); padding: 5rem 2rem; text-align: center; }
+    .cta-band h2 {
+      font-family: var(--serif); font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 400; color: var(--deep); margin-bottom: .5rem;
+    }
+    .cta-band .sub {
+      font-size: .88rem; color: rgba(30,27,24,.65); margin-bottom: 3rem;
+    }
+    .hours-grid {
+      display: flex; justify-content: center; gap: 0;
+      max-width: 640px; margin: 0 auto;
+      border: 1.5px solid rgba(30,27,24,.2); border-radius: 3px; overflow: hidden;
+    }
+    .hours-item {
+      flex: 1; padding: 1.75rem 1.25rem;
+      border-right: 1px solid rgba(30,27,24,.15);
+    }
+    .hours-item:last-child { border-right: none; }
+    .hours-day {
+      display: block; font-size: .7rem; letter-spacing: .15em;
+      text-transform: uppercase; font-weight: 500;
+      color: rgba(30,27,24,.6); margin-bottom: .5rem;
+    }
+    .hours-time {
+      display: block; font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400;
+      color: var(--deep); line-height: 1.1;
+    }
+    .hours-closed { color: rgba(30,27,24,.35); }
+
+    @media (max-width: 600px) {
+      .hours-grid { flex-direction: column; border-radius: 3px; }
+      .hours-item { border-right: none; border-bottom: 1px solid rgba(30,27,24,.15); padding: 1.25rem; }
+      .hours-item:last-child { border-bottom: none; }
+    }
+
+    /* ══════════════════════ FOOTER ══════════════════════ */
+    .footer { background: #151311; color: rgba(255,255,255,.5); padding: 4rem 2rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto 3rem; }
+    .footer-brand p { font-size: .83rem; line-height: 1.7; margin-top: 1rem; }
+    .footer-brand img { height: 36px; opacity: .8; }
+    .footer h5 { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1.25rem; }
+    .footer ul { list-style: none; }
+    .footer li { margin-bottom: .5rem; }
+    .footer a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .83rem; transition: color .3s; }
+    .footer a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+      display: flex; justify-content: space-between; font-size: .73rem; flex-wrap: wrap; gap: .5rem;
+    }
+
+    /* ══════════════════════ ANIMATIONS ══════════════════════ */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ══════════════════════ RESPONSIVE ══════════════════════ */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(30,27,24,.97); padding: 2rem; gap: 1.5rem;
+      }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .takst-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 3.5rem 1.25rem; }
+      .services-section { padding: 3rem 1.25rem 4rem; }
+      .process-steps { grid-template-columns: 1fr; }
+      .takst-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .nav { padding: 1rem 1.25rem; }
+      .nav.scrolled { padding: .6rem 1.25rem; }
+      .page-hero { height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo"><img src="Images/Logopng.png" alt="JUVEL A/S"></a>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Meny">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="tjenester.html" class="active">Tjenester</a></li>
+      <li><a href="handlaget.html">Håndlaget</a></li>
+      <li><a href="katalog.html">Katalog</a></li>
+      <li><a href="omoss.html">Om oss</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <span class="label">JUVEL A/S · Fredrikstad</span>
+      <h1>Våre tjenester</h1>
+      <p>Presisjon, kvalitet og personlig service – fra reparasjon og gravering til profesjonell taksering.</p>
+    </div>
+  </div>
+
+  <!-- TJENESTER GRID -->
+  <section class="services-section" id="tjenester">
+    <div class="container">
+      <div class="services-intro reveal">
+        <div class="section-label">Tjenester</div>
+        <h2 class="section-title">Hva kan vi hjelpe deg med?</h2>
+        <p class="section-subtitle mx-auto">Klikk på «Les mer» for å se detaljer om hver tjeneste. Vi er åpne hverdager 9–17 og lørdager 10–15.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- 1: Reparasjon -->
+        <div class="service-card reveal" id="repair">
+          <div class="card-img">
+            <img src="Images/arbeid1.jpg" alt="Reparasjon av smykker">
+          </div>
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M38 10l-6 6M12 36l6-6M18 12l18 18M10 38l4-4 16-16-4-4-16 16-4 4 4 4z"/>
+                  <path d="M34 6l8 8-4 4-8-8 4-4z"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Reparasjon av smykker</h3>
+              <p class="card-desc">Vi lodder, retter og forsterker med presisjon – og gir nytt liv til smykker du ønsker å bevare.</p>
+            </div>
+            <button class="card-toggle" onclick="toggleCard(this)" aria-expanded="false">
+              Les mer <span class="toggle-arrow">&#8964;</span>
+            </button>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-body">
+            <div class="card-body-inner">
+              <p>Passer ikke ringen lenger, eller har smykket blitt slitt eller ødelagt? Vi reparerer alt fra kjeder og låser til ringskinner og fatninger.</p>
+              <p>Materialer vi jobber med inkluderer <strong>gull, sølv, platina og palladium</strong>. Hvert oppdrag behandles med omsorg og grundighet.</p>
+              <ul>
+                <li>Lodding og sveising av kjeder og ringer</li>
+                <li>Utskifting og reparasjon av låser</li>
+                <li>Forsterking av løse fatninger</li>
+                <li>Tilpasning av ringstørrelser</li>
+              </ul>
+              <p><strong>Lever inn smykket i butikken – vi gir deg et uforpliktende prisoverslag samme dag.</strong></p>
+              <a href="index.html#kontakt" class="btn btn-outline-dark btn-sm">Kontakt oss</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2: Steinsetting -->
+        <div class="service-card reveal reveal-delay-1" id="steinsetting">
+          <div class="card-img">
+            <img src="Images/stone-setting-diamonds-gold-ring.jpeg" alt="Steinsetting og utskifting">
+          </div>
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <polygon points="24,6 38,16 33,34 15,34 10,16"/>
+                  <polygon points="24,13 32,19 29,30 19,30 16,19" opacity=".5"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Steinsetting og utskifting</h3>
+              <p class="card-desc">Faglig presis steinsetting av diamanter og edelstener, i samarbeid med Diamanter.no.</p>
+            </div>
+            <button class="card-toggle" onclick="toggleCard(this)" aria-expanded="false">
+              Les mer <span class="toggle-arrow">&#8964;</span>
+            </button>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-body">
+            <div class="card-body-inner">
+              <p>I samarbeid med <a href="https://diamanter.no" target="_blank" rel="noopener">Diamanter.no</a> tilbyr vi faglig presis steinsetting og utskifting av diamanter og edelstener.</p>
+              <p>Vi hjelper deg finne riktig stein og sikrer varig kvalitet og trygghet i fattingen. Enten det gjelder en ny stein i en eksisterende ring, eller reparasjon av en løs fatting.</p>
+              <ul>
+                <li>Diamanter og edelstener i alle størrelser</li>
+                <li>Fastsetting og kontroll av løse stener</li>
+                <li>Valg av ny stein og fattingstype</li>
+                <li>Reparasjon av skadet fatning</li>
+              </ul>
+              <p><strong>Ta med smykket innom for en vurdering, så finner vi den beste løsningen sammen.</strong></p>
+              <a href="index.html#kontakt" class="btn btn-outline-dark btn-sm">Kontakt oss</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3: Rensing og polering -->
+        <div class="service-card reveal" id="rensing">
+          <div class="card-img">
+            <img src="Images/01.rens-og-polering-af-armband.webp" alt="Rensing og polering">
+          </div>
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="24" cy="26" r="14"/>
+                  <path d="M24 8c0 0-6 6-6 12s6 6 6 12" stroke-linecap="round"/>
+                  <path d="M18 14c0 0-4 4-4 8" stroke-linecap="round" opacity=".5"/>
+                  <path d="M30 14c0 0 4 4 4 8" stroke-linecap="round" opacity=".5"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Rensing og polering</h3>
+              <p class="card-desc">Vi renser og polerer skånsomt slik at smykket får tilbake sin opprinnelige glød.</p>
+            </div>
+            <button class="card-toggle" onclick="toggleCard(this)" aria-expanded="false">
+              Les mer <span class="toggle-arrow">&#8964;</span>
+            </button>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-body">
+            <div class="card-body-inner">
+              <p>Smykker mister glans over tid. Fett, såpe og støv setter seg i overflaten og fjerner den opprinnelige gløden.</p>
+              <p>Vi renser og polerer skånsomt slik at smykket fremstår som nytt – uten å miste sin karakter. Poleringen tilpasses hvert enkelt materiale og overflate.</p>
+              <ul>
+                <li>Ultralydvasking for dype furer og detaljer</li>
+                <li>Håndpolering og høyglans</li>
+                <li>Skånsom behandling av eldre og antikke smykker</li>
+                <li>Egnet for gull, sølv og platina</li>
+              </ul>
+              <p><strong>Stikk gjerne innom med smykket – vi gir deg en vurdering på stedet.</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4: Rhodinering -->
+        <div class="service-card reveal reveal-delay-1" id="rhodinering">
+          <div class="card-img">
+            <img src="Images/RING900.jpg" alt="Rhodinering av hvitt gull">
+          </div>
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="24" cy="24" r="16"/>
+                  <circle cx="24" cy="24" r="9" stroke-dasharray="2.5 3"/>
+                  <path d="M24 8v4M24 36v4M8 24h4M36 24h4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Rhodinering av hvitt gull</h3>
+              <p class="card-desc">Gjenoppretter den speilklare glansen på hvitt gull som har gulnet over tid.</p>
+            </div>
+            <button class="card-toggle" onclick="toggleCard(this)" aria-expanded="false">
+              Les mer <span class="toggle-arrow">&#8964;</span>
+            </button>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-body">
+            <div class="card-body-inner">
+              <p>Hvitt gull får sin klare farge fra et tynt lag <strong>rhodium</strong>. Når belegget slites over tid, blir smykket mer gulaktig i fargen.</p>
+              <p>Vi utfører rhodinering som gjenoppretter den speilklare glansen – perfekt for å fornye ringer og anheng. Prosessen er rask og resultatet ser ut som helt nytt.</p>
+              <ul>
+                <li>Passer for ringer, anheng og armbånd</li>
+                <li>Anbefalt hvert 1–2 år ved daglig bruk</li>
+                <li>Inkluderer rensing og polering</li>
+                <li>Rask behandling – ofte ferdig samme dag</li>
+              </ul>
+              <p><strong>Kom innom butikken, så vurderer vi smykket og gir deg et prisoverslag.</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5: Gravering -->
+        <div class="service-card reveal" id="gravering">
+          <div class="card-img">
+            <img src="Images/Gravering.webp" alt="Gravering">
+          </div>
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M10 38l5-5L36 12l5 5-21 21-5 5-5-5z" stroke-linejoin="round"/>
+                  <path d="M31 12l5 5"/>
+                  <path d="M10 42h10" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Gravering</h3>
+              <p class="card-desc">Gjør smykket personlig med hånd- eller digital gravering av navn, datoer og symboler.</p>
+            </div>
+            <button class="card-toggle" onclick="toggleCard(this)" aria-expanded="false">
+              Les mer <span class="toggle-arrow">&#8964;</span>
+            </button>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-body">
+            <div class="card-body-inner">
+              <p>Gravering gjøres direkte i butikken og er et fint personlig tillegg til forlovelsesringer, vielsesringer, armbånd og anheng.</p>
+              <p>Vi kan gravere alt fra navn og datoer til koordinater og symboler – presist og varig. Vi hjelper deg med valg av skrifttype og plassering.</p>
+              <ul>
+                <li>Håndgravering og digital gravering</li>
+                <li>Alle typer metaller: gull, sølv, platina</li>
+                <li>Tekst, datoer, koordinater og symboler</li>
+                <li>Raskt utført – ofte ferdig samme dag</li>
+              </ul>
+              <p><strong>Kom innom for å se eksempler og få et prisoverslag.</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6: Taksering -->
+        <div class="service-card reveal reveal-delay-1" id="taksering-card">
+          <div class="card-img">
+            <img src="Images/Takst.png" alt="Taksering" style="object-position: center top;">
+          </div>
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-icon">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M24 4L6 12v12c0 11.1 7.7 21.5 18 24 10.3-2.5 18-12.9 18-24V12L24 4z"/>
+                  <path d="M16 24l5 5 10-10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Taksering</h3>
+              <p class="card-desc">Profesjonell taksering av registrert taksør godkjent av Norges Gullsmedforbund (NGF).</p>
+            </div>
+            <button class="card-toggle" onclick="toggleCard(this)" aria-expanded="false">
+              Les mer <span class="toggle-arrow">&#8964;</span>
+            </button>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-body">
+            <div class="card-body-inner">
+              <p>Vi tilbyr profesjonell taksering utført av registrert taksør godkjent av <strong>Norges Gullsmedforbund (NGF)</strong>. Du får dokumentasjon du kan stole på.</p>
+              <ul>
+                <li>Forsikringstakst</li>
+                <li>Arvetakst og skiftetakst</li>
+                <li>Salgstakst</li>
+                <li>Skadetakst</li>
+                <li>Registrering og oversikt for forsikringsformål</li>
+              </ul>
+              <p><strong>Se full informasjon om taksering nedenfor.</strong></p>
+              <a href="#taksering" class="btn btn-outline-dark btn-sm">Se takseringsseksjonen</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TAKSERING DEEP DIVE -->
+  <section class="taksering" id="taksering">
+    <div class="container">
+      <div class="section-label reveal">Taksering</div>
+      <h2 class="section-title reveal">Profesjonell taksering</h2>
+
+      <div class="takst-intro reveal">
+        <p>Vi tilbyr profesjonell taksering utført av registrert taksør godkjent av <strong>Norges Gullsmedforbund (NGF)</strong>. Enten du trenger forsikringsverdi, arvetakst eller vurdering for salg – du får dokumentasjon du kan stole på.</p>
+      </div>
+
+      <div class="takst-why reveal">
+        <h4>Hvorfor velge registrert taksør?</h4>
+        <ul>
+          <li>Solid fagkunnskap i gullsmedfaget og edle metaller og steiner</li>
+          <li>Oppdatert markedskjennskap og prisforståelse</li>
+          <li>Tilgang til NGFs takstveileder og standardiserte prosedyrer</li>
+          <li>Dokumentasjon som aksepteres av forsikringsselskaper og ved skifte og arv</li>
+        </ul>
+      </div>
+
+      <div class="takst-process reveal">
+        <h4>Slik foregår taksering hos oss</h4>
+        <div class="process-steps">
+          <div class="process-step reveal">
+            <div class="step-number">1</div>
+            <h5>Innlevering og registrering</h5>
+            <p>Vi gjennomgår smykket/sølvtøyet og avtaler ønsket taksttype.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-1">
+            <div class="step-number">2</div>
+            <h5>Rens og inspeksjon</h5>
+            <p>Objektet renses før vurdering; patina og steiners fargespill vurderes nøye.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-2">
+            <div class="step-number">3</div>
+            <h5>Vurdering</h5>
+            <p>Materialer, edelstener, arbeid og tilstand vurderes etter NGFs metodeverk.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-3">
+            <div class="step-number">4</div>
+            <h5>Dokumentasjon</h5>
+            <p>Du får skriftlig takst med beskrivelse, bilder og taksørstempel.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="takst-tip reveal">
+        <strong>Tips:</strong> Ta gjerne med eksisterende kvitteringer, sertifikater, tidligere takster og tydelige bilder av eventuelle manglende gjenstander.
+      </div>
+
+      <div class="takst-types reveal">
+        <h4>Typer takst vi tilbyr</h4>
+        <div class="takst-grid">
+          <div class="takst-card reveal">
+            <h5>Registrering / oversikt</h5>
+            <p>Systematisk oversikt med bilder og beskrivelser til bruk mot forsikring ved eventuelt tap.</p>
+          </div>
+          <div class="takst-card reveal reveal-delay-1">
+            <h5>Takst etter innbrudd / tap</h5>
+            <p>Brukes når gjenstander er borte. Registrering eller gode bilder på forhånd forenkler prosessen.</p>
+          </div>
+          <div class="takst-card reveal reveal-delay-2">
+            <h5>Forsikringstakst</h5>
+            <p>Gjenspeiler nypris for tilsvarende gjenstand på takseringstidspunktet. Kun til forsikringsformål.</p>
+          </div>
+          <div class="takst-card reveal">
+            <h5>Salgstakst</h5>
+            <p>Anslår omsetningsverdi i bruktmarked/auksjon, med hensyn til tilstand.</p>
+          </div>
+          <div class="takst-card reveal reveal-delay-1">
+            <h5>Skadetakst</h5>
+            <p>Kostnad for å sette en skadet gjenstand tilbake til opprinnelig stand – uten å forringe verdi.</p>
+          </div>
+          <div class="takst-card reveal reveal-delay-2">
+            <h5>Arvetakst / skiftetakst</h5>
+            <p>Nøytral fordeling og verdivurdering ved arv/skifte, med råd om hensiktsmessig deling.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="takst-extra reveal">
+        <h4>Overprøving av eksisterende takst</h4>
+        <p>Er du i tvil om en tidligere takst eller et forsikringsoppgjør? Vi kan gjøre en ny, uavhengig vurdering i tråd med NGFs retningslinjer.</p>
+      </div>
+
+      <div class="takst-extra reveal">
+        <h4>Varer kjøpt i utlandet</h4>
+        <p>Flere forsikringsselskaper krever innførselspapirer for verdigjenstander over gitte beløp. Ta vare på innførselsdokumenter, kvitteringer og sertifikater – vi rådgir deg ved innlevering.</p>
+        <p>Les mer: <a href="https://gullsmed.no/taksering/" target="_blank" rel="noopener">gullsmed.no/taksering</a></p>
+      </div>
+
+      <div class="takst-note reveal">
+        Merk: Taksering og verdivurdering er ikke lovregulert i Norge. Korrekt takst forutsetter fagkompetanse og dokumenterte metoder.
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND / ÅPNINGSTIDER -->
+  <div class="cta-band">
+    <h2>Kom innom butikken</h2>
+    <p class="sub">Nygaardsgata 49/51 · Gågaten, Fredrikstad sentrum</p>
+    <div class="hours-grid">
+      <div class="hours-item">
+        <span class="hours-day">Mandag – Fredag</span>
+        <span class="hours-time">10 – 17</span>
+      </div>
+      <div class="hours-item">
+        <span class="hours-day">Lørdag</span>
+        <span class="hours-time">10 – 15</span>
+      </div>
+      <div class="hours-item">
+        <span class="hours-day">Søndag</span>
+        <span class="hours-time hours-closed">Stengt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="Images/Logopng.png" alt="JUVEL A/S">
+        <p>Gullsmedforretning i Fredrikstad siden 1982. Presisjon, kvalitet og personlig service – kom innom butikken.</p>
+      </div>
+      <div>
+        <h5>Tjenester</h5>
+        <ul>
+          <li><a href="#repair">Reparasjon</a></li>
+          <li><a href="#steinsetting">Steinsetting</a></li>
+          <li><a href="#rensing">Rensing og polering</a></li>
+          <li><a href="#rhodinering">Rhodinering</a></li>
+          <li><a href="#gravering">Gravering</a></li>
+          <li><a href="#taksering">Taksering</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Taksering</h5>
+        <ul>
+          <li><a href="#taksering">Forsikringstakst</a></li>
+          <li><a href="#taksering">Arvetakst</a></li>
+          <li><a href="#taksering">Salgstakst</a></li>
+          <li><a href="#taksering">Skadetakst</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Informasjon</h5>
+        <ul>
+          <li><a href="omoss.html">Om oss</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+          <li><a href="https://gullsmed.no/taksering/" target="_blank" rel="noopener">NGF Taksering</a></li>
+          <li><a href="https://diamanter.no" target="_blank" rel="noopener">Diamanter.no</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Juvel A/S. Alle rettigheter reservert.</span>
+      <span>Org.nr: XXX XXX XXX</span>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile nav close on link click
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open'));
+    });
+
+    // Accordion toggle
+    function toggleCard(btn) {
+      const card = btn.closest('.service-card');
+      const isOpen = card.classList.contains('open');
+      card.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    }
+
+    // Scroll reveal
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

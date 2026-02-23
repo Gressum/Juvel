@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog – JUVEL A/S Gullsmedforretning Fredrikstad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #F5F0E8;
+      --sand: #E8DFD0;
+      --taupe: #B8A999;
+      --warm-gray: #8A7E74;
+      --charcoal: #3A3632;
+      --deep: #1E1B18;
+      --gold: #C4A265;
+      --gold-light: #D4B678;
+      --gold-dark: #A88B50;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', 'Helvetica Neue', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--sans); font-weight: 300;
+      color: var(--charcoal); background: var(--cream);
+      line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--taupe); border-radius: 3px; }
+
+    /* ══════════════════════ NAV ══════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.25rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .4s, padding .4s, box-shadow .4s;
+      background: rgba(30,27,24,.85); backdrop-filter: blur(14px);
+    }
+    .nav.scrolled {
+      background: rgba(30,27,24,.96); padding: .75rem 2.5rem;
+      box-shadow: 0 1px 24px rgba(0,0,0,.18);
+    }
+    .nav-logo img { height: 44px; transition: height .4s; }
+    .nav.scrolled .nav-logo img { height: 34px; }
+    .nav-links { display: flex; gap: 2.25rem; list-style: none; }
+    .nav-links a {
+      color: #fff; text-decoration: none; font-size: .8rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      font-weight: 400; position: relative; transition: color .3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--gold); transition: width .3s;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--gold-light); }
+    .mobile-toggle { display: none; color: #fff; font-size: 1.5rem; cursor: pointer; background: none; border: none; }
+
+    /* ══════════════════════ PAGE HERO ══════════════════════ */
+    .page-hero {
+      height: 58vh; min-height: 440px;
+      background: linear-gradient(160deg, rgba(30,27,24,.7) 0%, rgba(30,27,24,.35) 50%, rgba(30,27,24,.65) 100%),
+                  url('Images/beautiful-engagement-ring-with-diamonds.jpg') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: #fff; position: relative;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 130px; background: linear-gradient(to top, var(--cream), transparent);
+    }
+    .page-hero-content { position: relative; z-index: 2; max-width: 720px; padding: 5rem 2rem 0; }
+    .page-hero-content .label {
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold-light); font-weight: 500; margin-bottom: 1rem; display: block;
+    }
+    .page-hero-content h1 {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      line-height: 1.15; letter-spacing: .02em; margin-bottom: .75rem;
+    }
+    .page-hero-content h1 em {
+      display: block; font-style: italic; font-size: .52em;
+      color: var(--gold-light); margin-top: .35rem;
+    }
+    .page-hero-content p {
+      font-size: .92rem; font-weight: 300; opacity: .8;
+      max-width: 500px; margin: 0 auto; letter-spacing: .025em; line-height: 1.75;
+    }
+
+    /* ══════════════════════ SHARED ══════════════════════ */
+    .container { max-width: 1200px; margin: 0 auto; }
+    section { padding: 5rem 2rem; }
+    .section-label {
+      font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 400; line-height: 1.2; color: var(--deep); margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      font-size: .92rem; color: var(--warm-gray); max-width: 600px; line-height: 1.8;
+    }
+    .text-center { text-align: center; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .85rem 2.2rem;
+      font-family: var(--sans); font-size: .78rem; font-weight: 500;
+      letter-spacing: .13em; text-transform: uppercase;
+      text-decoration: none; border: 1.5px solid var(--gold);
+      color: var(--deep); background: transparent;
+      transition: all .35s; cursor: pointer;
+    }
+    .btn:hover { background: var(--gold); color: var(--deep); }
+    .btn-gold { background: var(--gold); color: var(--deep); border-color: var(--gold); }
+    .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
+    .btn-dark { border-color: var(--charcoal); color: var(--charcoal); }
+    .btn-dark:hover { background: var(--charcoal); color: #fff; }
+    .btn-white { border-color: rgba(255,255,255,.7); color: #fff; }
+    .btn-white:hover { background: #fff; color: var(--deep); }
+    .btn-sm { padding: .65rem 1.6rem; font-size: .72rem; }
+
+    /* ══════════════════════ INTRO / KONSEPT ══════════════════════ */
+    .intro-section { padding: 4.5rem 2rem 2rem; text-align: center; }
+    .intro-section h2 {
+      font-family: var(--serif); font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 400; color: var(--deep); margin-bottom: 1rem;
+    }
+    .intro-section p {
+      font-size: .92rem; color: var(--warm-gray); max-width: 640px;
+      margin: 0 auto 1rem; line-height: 1.85;
+    }
+    .intro-badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      margin-top: 1.5rem; padding: .7rem 1.5rem;
+      background: var(--warm-white); border: 1px solid var(--sand); border-radius: 2px;
+      font-size: .8rem; color: var(--charcoal); letter-spacing: .04em;
+    }
+    .intro-badge svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; }
+
+    /* ══════════════════════ INSPIRATION GALLERY ══════════════════════ */
+    .gallery-section { padding: 3rem 2rem 5rem; }
+    .gallery-section h2 {
+      font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 400; color: var(--deep); margin-bottom: .75rem; text-align: center;
+    }
+    .gallery-section .lead {
+      font-size: .88rem; color: var(--warm-gray); text-align: center;
+      margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto;
+    }
+
+    /* CSS masonry columns */
+    .masonry {
+      columns: 4 220px; column-gap: 1rem;
+    }
+    .masonry-item {
+      break-inside: avoid; margin-bottom: 1rem;
+      overflow: hidden; border-radius: 2px;
+      position: relative;
+    }
+    .masonry-item img {
+      width: 100%; display: block; object-fit: cover;
+      filter: grayscale(20%);
+      transition: filter .5s, transform .6s;
+    }
+    .masonry-item:hover img { filter: grayscale(0%); transform: scale(1.03); }
+
+    /* ══════════════════════ BRAND SECTION ══════════════════════ */
+    /* Light brand */
+    .brand-section { padding: 5rem 2rem; border-top: 1px solid var(--sand); }
+    /* Dark brand (even) */
+    .brand-section.dark {
+      background: var(--deep); color: #fff; border-top: none;
+    }
+    .brand-section.dark .brand-name { color: #fff; }
+    .brand-section.dark .brand-tagline { color: var(--gold-light); }
+    .brand-section.dark .brand-desc { color: rgba(255,255,255,.72); }
+    .brand-section.dark .brand-meta span { color: rgba(255,255,255,.5); }
+    .brand-section.dark .brand-meta strong { color: rgba(255,255,255,.85); }
+    .brand-section.dark .brand-divider { background: rgba(255,255,255,.1); }
+    .brand-section.dark .brand-notice {
+      background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1);
+      color: rgba(255,255,255,.65);
+    }
+    .brand-section.dark .brand-notice svg { color: var(--gold); }
+
+    .brand-inner { max-width: 1200px; margin: 0 auto; }
+
+    /* Brand header row */
+    .brand-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap;
+    }
+    .brand-header-left { flex: 1; min-width: 260px; }
+    .brand-label {
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: .6rem;
+    }
+    .brand-name {
+      font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 400; color: var(--deep); line-height: 1.15; margin-bottom: .35rem;
+    }
+    .brand-tagline {
+      font-family: var(--serif); font-style: italic;
+      font-size: 1.05rem; color: var(--gold-dark); margin-bottom: 1rem;
+    }
+    .brand-desc {
+      font-size: .9rem; color: var(--warm-gray); line-height: 1.85; max-width: 560px;
+    }
+
+    /* Brand meta pills */
+    .brand-meta {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem;
+    }
+    .brand-meta-item {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-size: .72rem; color: var(--warm-gray);
+    }
+    .brand-meta-item strong { color: var(--charcoal); font-weight: 500; }
+    .brand-meta-sep { color: var(--sand); }
+
+    /* Preview image grid */
+    .brand-divider { height: 1px; background: var(--sand); margin: 2.5rem 0; }
+
+    .brand-preview {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem;
+    }
+    .preview-img {
+      overflow: hidden; border-radius: 2px;
+      aspect-ratio: 3/4;
+    }
+    .preview-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(15%);
+      transition: filter .5s, transform .6s;
+    }
+    .preview-img:hover img { filter: grayscale(0%); transform: scale(1.06); }
+
+    /* Brand notice */
+    .brand-notice {
+      display: flex; align-items: flex-start; gap: .75rem;
+      padding: 1rem 1.25rem; margin-bottom: 2rem;
+      background: var(--warm-white); border: 1px solid var(--sand); border-radius: 2px;
+      font-size: .82rem; color: var(--warm-gray); line-height: 1.65;
+    }
+    .brand-notice svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: .15rem; color: var(--gold); }
+    .brand-notice strong { color: var(--charcoal); font-weight: 500; }
+
+    /* Brand CTA row */
+    .brand-ctas { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* ══════════════════════ HOW TO ORDER ══════════════════════ */
+    .how-section {
+      background: var(--warm-white); padding: 5.5rem 2rem;
+    }
+    .how-inner { max-width: 1200px; margin: 0 auto; }
+    .how-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem;
+    }
+    .how-step { text-align: center; padding: 2.5rem 1.5rem; }
+    .how-number {
+      font-family: var(--serif); font-size: 4rem; font-weight: 300;
+      color: var(--gold); line-height: 1; margin-bottom: .75rem;
+    }
+    .how-step h4 {
+      font-family: var(--serif); font-size: 1.3rem; font-weight: 500;
+      color: var(--deep); margin-bottom: .6rem;
+    }
+    .how-step p { font-size: .86rem; color: var(--warm-gray); line-height: 1.75; }
+    .how-connector {
+      display: flex; align-items: center; padding-top: 4.5rem;
+      color: var(--sand);
+    }
+
+    /* ══════════════════════ CTA BAND / ÅPNINGSTIDER ══════════════════════ */
+    .cta-band { background: var(--gold); padding: 5rem 2rem; text-align: center; }
+    .cta-band h2 {
+      font-family: var(--serif); font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 400; color: var(--deep); margin-bottom: .5rem;
+    }
+    .cta-band .sub {
+      font-size: .88rem; color: rgba(30,27,24,.65); margin-bottom: 3rem;
+    }
+    .hours-grid {
+      display: flex; justify-content: center; gap: 0;
+      max-width: 640px; margin: 0 auto;
+      border: 1.5px solid rgba(30,27,24,.2); border-radius: 3px; overflow: hidden;
+    }
+    .hours-item {
+      flex: 1; padding: 1.75rem 1.25rem;
+      border-right: 1px solid rgba(30,27,24,.15);
+    }
+    .hours-item:last-child { border-right: none; }
+    .hours-day {
+      display: block; font-size: .7rem; letter-spacing: .15em;
+      text-transform: uppercase; font-weight: 500;
+      color: rgba(30,27,24,.6); margin-bottom: .5rem;
+    }
+    .hours-time {
+      display: block; font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400;
+      color: var(--deep); line-height: 1.1;
+    }
+    .hours-closed { color: rgba(30,27,24,.35); }
+
+    /* ══════════════════════ FOOTER ══════════════════════ */
+    .footer { background: #151311; color: rgba(255,255,255,.5); padding: 4rem 2rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto 3rem; }
+    .footer-brand p { font-size: .83rem; line-height: 1.7; margin-top: 1rem; }
+    .footer-brand img { height: 36px; opacity: .8; }
+    .footer h5 { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1.25rem; }
+    .footer ul { list-style: none; }
+    .footer li { margin-bottom: .5rem; }
+    .footer a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .83rem; transition: color .3s; }
+    .footer a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+      display: flex; justify-content: space-between; font-size: .73rem; flex-wrap: wrap; gap: .5rem;
+    }
+
+    /* ══════════════════════ ANIMATIONS ══════════════════════ */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ══════════════════════ RESPONSIVE ══════════════════════ */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(30,27,24,.97); padding: 2rem; gap: 1.5rem;
+      }
+      .masonry { columns: 3 180px; }
+      .brand-preview { grid-template-columns: repeat(2, 1fr); }
+      .how-steps { grid-template-columns: 1fr; gap: 0; }
+      .how-connector { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 3.5rem 1.25rem; }
+      .gallery-section, .brand-section, .how-section { padding: 3rem 1.25rem; }
+      .masonry { columns: 2 140px; }
+      .brand-preview { grid-template-columns: repeat(2, 1fr); }
+      .hours-grid { flex-direction: column; }
+      .hours-item { border-right: none; border-bottom: 1px solid rgba(30,27,24,.15); padding: 1.25rem; }
+      .hours-item:last-child { border-bottom: none; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .nav { padding: 1rem 1.25rem; }
+      .nav.scrolled { padding: .6rem 1.25rem; }
+      .page-hero { height: 62vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo"><img src="Images/Logopng.png" alt="JUVEL A/S"></a>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Meny">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="tjenester.html">Tjenester</a></li>
+      <li><a href="handlaget.html">Håndlaget</a></li>
+      <li><a href="katalog.html" class="active">Katalog</a></li>
+      <li><a href="omoss.html">Om oss</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <span class="label">JUVEL A/S · Fredrikstad</span>
+      <h1>
+        Utforsk vår katalog
+        <em>Finn inspirasjon – vi bestiller for deg</em>
+      </h1>
+      <p>Bla gjennom hundrevis av smykker fra våre samarbeidspartnere. Finn noe du elsker, og la oss ordne resten.</p>
+    </div>
+  </div>
+
+  <!-- KONSEPT INTRO -->
+  <div class="intro-section">
+    <div class="section-label reveal">Slik fungerer det</div>
+    <h2 class="reveal">Din inspirasjon – vår ekspertise</h2>
+    <p class="reveal">Vi samarbeider med nøye utvalgte merkevarer som tilbyr et stort utvalg av ringer, smykker og spesialkolleksjoner. Du trenger ikke å handle direkte fra dem – alt bestilles gjennom oss i butikken, med personlig service og kvalitetsgaranti.</p>
+    <p class="reveal">Finn noe du liker, ta et skjermbilde eller noter deg modellnummeret – så hjelper vi deg videre når du besøker oss.</p>
+    <div class="reveal">
+      <span class="intro-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Alle kjøp håndteres av oss – du handler trygt gjennom JUVEL A/S
+      </span>
+    </div>
+  </div>
+
+  <!-- INSPIRASJONSGALLERI -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="section-label reveal text-center">Inspirasjon</div>
+      <h2 class="reveal">Sett på ekte</h2>
+      <p class="lead reveal">Et utvalg av smykker vi har levert til kunder – slik ser de ut i virkeligheten.</p>
+      <div class="masonry reveal">
+        <div class="masonry-item">
+          <img src="Images/Ha%CC%8Andbilder/Ring%20Gult%20gul%20m%20%3A%20ametyst.jpeg" alt="Ametystringen på hånd" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/beautiful-engagement-ring-with-diamonds.jpg" alt="Forlovelsesring" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/3-His-and-her-natural-white-gold-wedding-rings-1024x683.jpeg" alt="Gifteringer hans og hennes" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/Diamantring.jpg" alt="Diamantring" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/stone-setting-diamonds-gold-ring.jpeg" alt="Ring med diamanter" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/ring2.jpg" alt="Ring" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/Ring3.jpg" alt="Ring" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/oredobb1.jpg" alt="Øredobb" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/Ring4.jpg" alt="Ring" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/ring5.jpg" alt="Ring" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/RING900.jpg" alt="Hvittgullring" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="Images/Oredobb2.jpg" alt="Gulløredobb" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ BRAND: ESPELAND ══════ -->
+  <section class="brand-section" id="espeland">
+    <div class="brand-inner">
+      <div class="brand-header">
+        <div class="brand-header-left reveal">
+          <div class="brand-label">Samarbeidspartner</div>
+          <h2 class="brand-name">Espeland</h2>
+          <div class="brand-tagline">Norsk gullsmedtradisjon siden 1885</div>
+          <p class="brand-desc">Espeland er en av Norges ledende leverandører av forlovelsesringer og gifteringer. De tilbyr et bredt spekter av kolleksjoner – fra klassiske, tidløse design til moderne og personlige uttrykk. Alle ringer kan tilpasses med gravering og fås i ulike metaller.</p>
+          <div class="brand-meta">
+            <span class="brand-meta-item"><strong>Spesialitet:</strong></span>
+            <span class="brand-meta-item">Forlovelsesringer</span>
+            <span class="brand-meta-sep">·</span>
+            <span class="brand-meta-item">Gifteringer</span>
+            <span class="brand-meta-sep">·</span>
+            <span class="brand-meta-item">Spesialtilpasning</span>
+          </div>
+        </div>
+        <div class="reveal">
+          <a href="https://www.espeland.no/forlovelsesringer_235.html" target="_blank" rel="noopener" class="btn btn-dark">
+            Utforsk kolleksjonen
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="brand-divider reveal"></div>
+
+      <div class="brand-preview reveal">
+        <div class="preview-img">
+          <img src="Images/ring1.jpg" alt="Espeland ring" loading="lazy">
+        </div>
+        <div class="preview-img">
+          <img src="Images/ring2.jpg" alt="Espeland ring" loading="lazy">
+        </div>
+        <div class="preview-img">
+          <img src="Images/beautiful-engagement-ring-with-diamonds.jpg" alt="Espeland forlovelsesring" loading="lazy">
+        </div>
+        <div class="preview-img">
+          <img src="Images/3-His-and-her-natural-white-gold-wedding-rings-1024x683.jpeg" alt="Espeland gifteringer" loading="lazy">
+        </div>
+      </div>
+
+      <div class="brand-notice reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16" stroke-width="2"/></svg>
+        <span><strong>Bestilling gjennom oss:</strong> Bruk Espeland-siden for inspirasjon. Finn en ring du liker, noter modellnavn eller -nummer, og kom innom JUVEL – vi bestiller og leverer til deg med full service og kvalitetsgaranti.</span>
+      </div>
+
+      <div class="brand-ctas reveal">
+        <a href="https://www.espeland.no/forlovelsesringer_235.html" target="_blank" rel="noopener" class="btn btn-gold">
+          Bla gjennom Espeland
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="index.html#kontakt" class="btn btn-dark">Bestill gjennom oss</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ BRAND: STULLER ══════ -->
+  <section class="brand-section dark" id="stuller">
+    <div class="brand-inner">
+      <div class="brand-header">
+        <div class="brand-header-left reveal">
+          <div class="brand-label">Samarbeidspartner</div>
+          <h2 class="brand-name">Stuller</h2>
+          <div class="brand-tagline">Verdens ledende gullsmedleverandør</div>
+          <p class="brand-desc">Stuller er verdens største grossist for gullsmedbransjen, med et sortiment på over 100&nbsp;000 produkter. Gjennom vårt partnerskap med Stuller har JUVEL tilgang til et enormt utvalg av forlovelsesringer, gifteringer, edelstener og løse diamanter – alt i toppkvalitet og med sertifisering.</p>
+          <div class="brand-meta">
+            <span class="brand-meta-item"><strong>Spesialitet:</strong></span>
+            <span class="brand-meta-item">Bridal Collections</span>
+            <span class="brand-meta-sep">·</span>
+            <span class="brand-meta-item">Diamanter</span>
+            <span class="brand-meta-sep">·</span>
+            <span class="brand-meta-item">Lab-grown</span>
+            <span class="brand-meta-sep">·</span>
+            <span class="brand-meta-item">Spesialtilpasning</span>
+          </div>
+        </div>
+        <div class="reveal">
+          <a href="https://juvel-frame-categoryembed.jewelershowcase.com/browse/wedding-and-engagement/" target="_blank" rel="noopener" class="btn btn-white">
+            Utforsk kolleksjonen
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="brand-divider reveal"></div>
+
+      <div class="brand-preview reveal">
+        <div class="preview-img">
+          <img src="Images/Diamantring.jpg" alt="Stuller diamantring" loading="lazy">
+        </div>
+        <div class="preview-img">
+          <img src="Images/RING900.jpg" alt="Stuller hvittgullring" loading="lazy">
+        </div>
+        <div class="preview-img">
+          <img src="Images/stone-setting-diamonds-gold-ring.jpeg" alt="Stuller ring med diamanter" loading="lazy">
+        </div>
+        <div class="preview-img">
+          <img src="Images/ring5.jpg" alt="Stuller ring" loading="lazy">
+        </div>
+      </div>
+
+      <div class="brand-notice reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16" stroke-width="2"/></svg>
+        <span><strong>Bestilling gjennom oss:</strong> Bla gjennom Stullers kolleksjon for inspirasjon. Finn en modell du liker – vi har direkte tilgang til hele sortimentet og kan bestille og tilpasse ringen spesielt for deg.</span>
+      </div>
+
+      <div class="brand-ctas reveal">
+        <a href="https://juvel-frame-categoryembed.jewelershowcase.com/browse/wedding-and-engagement/" target="_blank" rel="noopener" class="btn btn-gold">
+          Bla gjennom Stuller
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="index.html#kontakt" class="btn btn-white">Bestill gjennom oss</a>
+      </div>
+    </div>
+  </section>
+
+  <!--
+  ══════════════════════════════════════════════════════════
+  LEGG TIL FLERE MERKER HER – kopier blokken nedenfor:
+
+  <section class="brand-section [dark]" id="merkeid">
+    <div class="brand-inner">
+      ... (samme struktur som Espeland og Stuller)
+    </div>
+  </section>
+  ══════════════════════════════════════════════════════════
+  -->
+
+  <!-- SLIK BESTILLER DU -->
+  <section class="how-section">
+    <div class="how-inner">
+      <div class="text-center">
+        <div class="section-label reveal">Prosessen</div>
+        <h2 class="section-title reveal">Slik bestiller du gjennom oss</h2>
+        <p class="section-subtitle mx-auto reveal">Enkelt, trygt og med personlig service fra start til slutt.</p>
+      </div>
+      <div class="how-steps">
+        <div class="how-step reveal">
+          <div class="how-number">1</div>
+          <h4>Finn inspirasjon</h4>
+          <p>Bla gjennom kolleksjonene til Espeland eller Stuller. Ta et skjermbilde eller noter deg modellnavn – det er det eneste du trenger å gjøre hjemme.</p>
+        </div>
+        <div class="how-step reveal reveal-delay-1">
+          <div class="how-number">2</div>
+          <h4>Ta kontakt</h4>
+          <p>Ring oss, send en e-post eller stikk innom butikken. Vis oss hva du har funnet, og vi hjelper deg med størrelser, materialer, gravering og pris.</p>
+        </div>
+        <div class="how-step reveal reveal-delay-2">
+          <div class="how-number">3</div>
+          <h4>Vi ordner resten</h4>
+          <p>Vi bestiller direkte fra leverandøren, kontrollerer kvaliteten og leverer smykket til deg – ferdig tilpasset og pakket med omsorg.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND / ÅPNINGSTIDER -->
+  <div class="cta-band">
+    <h2>Kom innom butikken</h2>
+    <p class="sub">Nygaardsgata 49/51 · Gågaten, Fredrikstad sentrum</p>
+    <div class="hours-grid">
+      <div class="hours-item">
+        <span class="hours-day">Mandag – Fredag</span>
+        <span class="hours-time">10 – 17</span>
+      </div>
+      <div class="hours-item">
+        <span class="hours-day">Lørdag</span>
+        <span class="hours-time">10 – 15</span>
+      </div>
+      <div class="hours-item">
+        <span class="hours-day">Søndag</span>
+        <span class="hours-time hours-closed">Stengt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="Images/Logopng.png" alt="JUVEL A/S">
+        <p>Gullsmedforretning i Fredrikstad siden 1982. Presisjon, kvalitet og personlig service – kom innom butikken.</p>
+      </div>
+      <div>
+        <h5>Katalog</h5>
+        <ul>
+          <li><a href="#espeland">Espeland</a></li>
+          <li><a href="#stuller">Stuller</a></li>
+          <li><a href="handlaget.html">Håndlaget</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Tjenester</h5>
+        <ul>
+          <li><a href="tjenester.html#repair">Reparasjon</a></li>
+          <li><a href="tjenester.html#steinsetting">Steinsetting</a></li>
+          <li><a href="tjenester.html#gravering">Gravering</a></li>
+          <li><a href="tjenester.html#taksering">Taksering</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Informasjon</h5>
+        <ul>
+          <li><a href="omoss.html">Om oss</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+          <li><a href="https://gullsmed.no/taksering/" target="_blank" rel="noopener">NGF Taksering</a></li>
+          <li><a href="https://diamanter.no" target="_blank" rel="noopener">Diamanter.no</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Juvel A/S. Alle rettigheter reservert.</span>
+      <span>Org.nr: XXX XXX XXX</span>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+    // Mobile nav
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open'));
+    });
+    // Scroll reveal
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
